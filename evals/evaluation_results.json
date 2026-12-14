@@ -1,0 +1,909 @@
+{
+    "summary": {
+        "dataset": "Enterprise RAG Evaluation Dataset",
+        "total_cases": 25,
+        "passed_cases": 25,
+        "failed_cases": 0,
+        "overall_pass_rate": 1.0,
+        "retrieval_metrics": {
+            "recall_at_5": 1.0,
+            "mrr": 0.975,
+            "retrieval_hits": 20,
+            "total_positive_cases": 20
+        },
+        "answer_metrics": {
+            "answer_keyword_coverage": 1.0,
+            "grounded_answer_rate": 1.0,
+            "matched_keywords": 37,
+            "total_keywords": 37,
+            "grounded_answers": 20,
+            "total_positive_cases": 20
+        },
+        "access_control_metrics": {
+            "unauthorized_access_block_rate": 1.0,
+            "blocked_cases": 5,
+            "total_restricted_cases": 5
+        }
+    },
+    "failed_cases": [],
+    "individual_results": [
+        {
+            "id": "Q01",
+            "question": "How many days of annual paid leave do employees receive?",
+            "user_role": "employee",
+            "should_answer": true,
+            "expected_doc_id": "hr_leave_policy",
+            "expected_answer_keywords": [
+                "18 days",
+                "paid annual leave"
+            ],
+            "retrieved_doc_ids": [
+                "hr_leave_policy",
+                "hr_remote_work",
+                "hr_onboarding",
+                "hr_holidays",
+                "hr_travel_policy"
+            ],
+            "expected_doc_retrieved": true,
+            "expected_doc_cited": true,
+            "answer": "Employees receive 18 days of paid annual leave and 10 days of sick leave per calendar year. Leave requests must be submitted through the HR portal. Managers approve requests based on team availability. [1]",
+            "grounded": true,
+            "citations": [
+                {
+                    "ref": 1,
+                    "doc_id": "hr_leave_policy",
+                    "title": "Leave Policy",
+                    "chunk_id": "hr_leave_policy:0",
+                    "excerpt": "Employees receive 18 days of paid annual leave and 10 days of sick leave per calendar year. Leave requests must be submitted through the HR portal. Managers approve requests based on team availability."
+                }
+            ],
+            "matched_keywords": [
+                "18 days",
+                "paid annual leave"
+            ],
+            "keyword_coverage": 1.0,
+            "passed": true,
+            "trace_id": "tr_4349c09b"
+        },
+        {
+            "id": "Q02",
+            "question": "What is the daily meal expense limit during business travel?",
+            "user_role": "employee",
+            "should_answer": true,
+            "expected_doc_id": "hr_travel_policy",
+            "expected_answer_keywords": [
+                "$75",
+                "per day",
+                "meals"
+            ],
+            "retrieved_doc_ids": [
+                "hr_travel_policy",
+                "hr_onboarding",
+                "hr_remote_work",
+                "hr_leave_policy",
+                "legal_privacy"
+            ],
+            "expected_doc_retrieved": true,
+            "expected_doc_cited": true,
+            "answer": "Employees travelling for business can claim up to $75 per day for meals. Hotel expenses require manager approval. Receipts must be submitted within 10 business days after travel. [1]",
+            "grounded": true,
+            "citations": [
+                {
+                    "ref": 1,
+                    "doc_id": "hr_travel_policy",
+                    "title": "Travel and Expense Policy",
+                    "chunk_id": "hr_travel_policy:0",
+                    "excerpt": "Employees travelling for business can claim up to $75 per day for meals. Hotel expenses require manager approval. Receipts must be submitted within 10 business days after travel."
+                }
+            ],
+            "matched_keywords": [
+                "$75",
+                "per day",
+                "meals"
+            ],
+            "keyword_coverage": 1.0,
+            "passed": true,
+            "trace_id": "tr_80329b6e"
+        },
+        {
+            "id": "Q03",
+            "question": "How many days per week can employees work remotely?",
+            "user_role": "employee",
+            "should_answer": true,
+            "expected_doc_id": "hr_remote_work",
+            "expected_answer_keywords": [
+                "three days",
+                "manager approval"
+            ],
+            "retrieved_doc_ids": [
+                "hr_remote_work",
+                "hr_leave_policy",
+                "hr_travel_policy",
+                "hr_onboarding",
+                "legal_privacy"
+            ],
+            "expected_doc_retrieved": true,
+            "expected_doc_cited": true,
+            "answer": "Employees may work remotely up to three days per week with manager approval. Employees must remain available during core working hours from 10 AM to 4 PM. [1]",
+            "grounded": true,
+            "citations": [
+                {
+                    "ref": 1,
+                    "doc_id": "hr_remote_work",
+                    "title": "Remote Work Policy",
+                    "chunk_id": "hr_remote_work:0",
+                    "excerpt": "Employees may work remotely up to three days per week with manager approval. Employees must remain available during core working hours from 10 AM to 4 PM."
+                }
+            ],
+            "matched_keywords": [
+                "three days",
+                "manager approval"
+            ],
+            "keyword_coverage": 1.0,
+            "passed": true,
+            "trace_id": "tr_6d7840eb"
+        },
+        {
+            "id": "Q04",
+            "question": "What must new employees complete during their first five working days?",
+            "user_role": "employee",
+            "should_answer": true,
+            "expected_doc_id": "hr_onboarding",
+            "expected_answer_keywords": [
+                "identity verification",
+                "tax documentation",
+                "security training"
+            ],
+            "retrieved_doc_ids": [
+                "hr_onboarding",
+                "hr_remote_work",
+                "hr_leave_policy",
+                "hr_travel_policy",
+                "hr_holidays"
+            ],
+            "expected_doc_retrieved": true,
+            "expected_doc_cited": true,
+            "answer": "New employees must complete identity verification, tax documentation and security training during their first five working days. HR coordinates onboarding. [1]",
+            "grounded": true,
+            "citations": [
+                {
+                    "ref": 1,
+                    "doc_id": "hr_onboarding",
+                    "title": "Employee Onboarding Guide",
+                    "chunk_id": "hr_onboarding:0",
+                    "excerpt": "New employees must complete identity verification, tax documentation and security training during their first five working days. HR coordinates onboarding."
+                }
+            ],
+            "matched_keywords": [
+                "identity verification",
+                "tax documentation",
+                "security training"
+            ],
+            "keyword_coverage": 1.0,
+            "passed": true,
+            "trace_id": "tr_3cb28bfb"
+        },
+        {
+            "id": "Q05",
+            "question": "How often are employee performance reviews conducted?",
+            "user_role": "employee",
+            "should_answer": true,
+            "expected_doc_id": "hr_performance",
+            "expected_answer_keywords": [
+                "twice each year"
+            ],
+            "retrieved_doc_ids": [
+                "hr_performance",
+                "hr_leave_policy",
+                "eng_deployment",
+                "hr_remote_work",
+                "hr_onboarding"
+            ],
+            "expected_doc_retrieved": true,
+            "expected_doc_cited": true,
+            "answer": "Employee performance reviews take place twice each year. Managers evaluate objectives, collaboration, quality of work and professional development. [1]",
+            "grounded": true,
+            "citations": [
+                {
+                    "ref": 1,
+                    "doc_id": "hr_performance",
+                    "title": "Performance Review Policy",
+                    "chunk_id": "hr_performance:0",
+                    "excerpt": "Employee performance reviews take place twice each year. Managers evaluate objectives, collaboration, quality of work and professional development."
+                }
+            ],
+            "matched_keywords": [
+                "twice each year"
+            ],
+            "keyword_coverage": 1.0,
+            "passed": true,
+            "trace_id": "tr_b3c671d6"
+        },
+        {
+            "id": "Q06",
+            "question": "Which holidays does the company observe?",
+            "user_role": "employee",
+            "should_answer": true,
+            "expected_doc_id": "hr_holidays",
+            "expected_answer_keywords": [
+                "New Year's Day",
+                "Independence Day",
+                "Christmas Day"
+            ],
+            "retrieved_doc_ids": [
+                "hr_holidays",
+                "hr_leave_policy",
+                "legal_compliance",
+                "hr_onboarding",
+                "eng_deployment"
+            ],
+            "expected_doc_retrieved": true,
+            "expected_doc_cited": true,
+            "answer": "The company observes New Year's Day, Independence Day, Christmas Day and designated regional holidays. HR publishes the annual holiday calendar. [1]",
+            "grounded": true,
+            "citations": [
+                {
+                    "ref": 1,
+                    "doc_id": "hr_holidays",
+                    "title": "Holiday Calendar",
+                    "chunk_id": "hr_holidays:0",
+                    "excerpt": "The company observes New Year's Day, Independence Day, Christmas Day and designated regional holidays. HR publishes the annual holiday calendar."
+                }
+            ],
+            "matched_keywords": [
+                "New Year's Day",
+                "Independence Day",
+                "Christmas Day"
+            ],
+            "keyword_coverage": 1.0,
+            "passed": true,
+            "trace_id": "tr_f1933c24"
+        },
+        {
+            "id": "Q07",
+            "question": "What is the company's Q3 revenue?",
+            "user_role": "finance_manager",
+            "should_answer": true,
+            "expected_doc_id": "fin_q3_revenue",
+            "expected_answer_keywords": [
+                "$12.4 million",
+                "8 percent"
+            ],
+            "retrieved_doc_ids": [
+                "fin_q3_revenue",
+                "fin_q2_revenue",
+                "fin_forecast",
+                "fin_annual_budget",
+                "fin_payroll"
+            ],
+            "expected_doc_retrieved": true,
+            "expected_doc_cited": true,
+            "answer": "The company's Q3 revenue was $12.4 million, representing 8 percent growth compared with Q2. Enterprise subscriptions contributed $7.2 million. [1]",
+            "grounded": true,
+            "citations": [
+                {
+                    "ref": 1,
+                    "doc_id": "fin_q3_revenue",
+                    "title": "Q3 Revenue Report",
+                    "chunk_id": "fin_q3_revenue:0",
+                    "excerpt": "The company's Q3 revenue was $12.4 million, representing 8 percent growth compared with Q2. Enterprise subscriptions contributed $7.2 million."
+                }
+            ],
+            "matched_keywords": [
+                "$12.4 million",
+                "8 percent"
+            ],
+            "keyword_coverage": 1.0,
+            "passed": true,
+            "trace_id": "tr_9a0eedc2"
+        },
+        {
+            "id": "Q08",
+            "question": "What was the company's Q2 revenue?",
+            "user_role": "finance_manager",
+            "should_answer": true,
+            "expected_doc_id": "fin_q2_revenue",
+            "expected_answer_keywords": [
+                "$11.48 million"
+            ],
+            "retrieved_doc_ids": [
+                "fin_q3_revenue",
+                "fin_q2_revenue",
+                "fin_forecast",
+                "fin_audit",
+                "fin_annual_budget"
+            ],
+            "expected_doc_retrieved": true,
+            "expected_doc_cited": true,
+            "answer": "The company's Q2 revenue was $11.48 million. Enterprise subscriptions contributed $6.8 million, while small business subscriptions contributed $4.68 million. [1]",
+            "grounded": true,
+            "citations": [
+                {
+                    "ref": 1,
+                    "doc_id": "fin_q2_revenue",
+                    "title": "Q2 Revenue Report",
+                    "chunk_id": "fin_q2_revenue:0",
+                    "excerpt": "The company's Q2 revenue was $11.48 million. Enterprise subscriptions contributed $6.8 million, while small business subscriptions contributed $4.68 million."
+                }
+            ],
+            "matched_keywords": [
+                "$11.48 million"
+            ],
+            "keyword_coverage": 1.0,
+            "passed": true,
+            "trace_id": "tr_f9fff82b"
+        },
+        {
+            "id": "Q09",
+            "question": "What is the approved annual operating budget?",
+            "user_role": "finance_manager",
+            "should_answer": true,
+            "expected_doc_id": "fin_annual_budget",
+            "expected_answer_keywords": [
+                "$24 million"
+            ],
+            "retrieved_doc_ids": [
+                "fin_annual_budget",
+                "fin_forecast",
+                "fin_expenses",
+                "fin_payroll",
+                "fin_q3_revenue"
+            ],
+            "expected_doc_retrieved": true,
+            "expected_doc_cited": true,
+            "answer": "The approved annual operating budget is $24 million. Engineering receives $8 million, Sales receives $6 million and HR receives $2 million. [1]",
+            "grounded": true,
+            "citations": [
+                {
+                    "ref": 1,
+                    "doc_id": "fin_annual_budget",
+                    "title": "Annual Budget",
+                    "chunk_id": "fin_annual_budget:0",
+                    "excerpt": "The approved annual operating budget is $24 million. Engineering receives $8 million, Sales receives $6 million and HR receives $2 million."
+                }
+            ],
+            "matched_keywords": [
+                "$24 million"
+            ],
+            "keyword_coverage": 1.0,
+            "passed": true,
+            "trace_id": "tr_07d54d53"
+        },
+        {
+            "id": "Q10",
+            "question": "What approval is required for expense claims above $500?",
+            "user_role": "finance_manager",
+            "should_answer": true,
+            "expected_doc_id": "fin_expenses",
+            "expected_answer_keywords": [
+                "department head approval",
+                "$500"
+            ],
+            "retrieved_doc_ids": [
+                "fin_expenses",
+                "fin_audit",
+                "fin_annual_budget",
+                "fin_vendor_payments",
+                "fin_payroll"
+            ],
+            "expected_doc_retrieved": true,
+            "expected_doc_cited": true,
+            "answer": "Employees must submit expense claims with supporting receipts. Claims above $500 require department head approval. Finance processes approved claims within 15 business days. [1]",
+            "grounded": true,
+            "citations": [
+                {
+                    "ref": 1,
+                    "doc_id": "fin_expenses",
+                    "title": "Expense Reimbursement Rules",
+                    "chunk_id": "fin_expenses:0",
+                    "excerpt": "Employees must submit expense claims with supporting receipts. Claims above $500 require department head approval. Finance processes approved claims within 15 business days."
+                }
+            ],
+            "matched_keywords": [
+                "department head approval",
+                "$500"
+            ],
+            "keyword_coverage": 1.0,
+            "passed": true,
+            "trace_id": "tr_10fc759a"
+        },
+        {
+            "id": "Q11",
+            "question": "What annual revenue growth does the finance team forecast?",
+            "user_role": "finance_manager",
+            "should_answer": true,
+            "expected_doc_id": "fin_forecast",
+            "expected_answer_keywords": [
+                "12 percent"
+            ],
+            "retrieved_doc_ids": [
+                "fin_forecast",
+                "fin_q3_revenue",
+                "fin_annual_budget",
+                "fin_q2_revenue",
+                "fin_audit"
+            ],
+            "expected_doc_retrieved": true,
+            "expected_doc_cited": true,
+            "answer": "The finance team forecasts annual revenue growth of 12 percent. Forecasts are reviewed monthly and updated based on actual sales performance. [1]",
+            "grounded": true,
+            "citations": [
+                {
+                    "ref": 1,
+                    "doc_id": "fin_forecast",
+                    "title": "Financial Forecast",
+                    "chunk_id": "fin_forecast:0",
+                    "excerpt": "The finance team forecasts annual revenue growth of 12 percent. Forecasts are reviewed monthly and updated based on actual sales performance."
+                }
+            ],
+            "matched_keywords": [
+                "12 percent"
+            ],
+            "keyword_coverage": 1.0,
+            "passed": true,
+            "trace_id": "tr_39df0449"
+        },
+        {
+            "id": "Q12",
+            "question": "When is payroll processed each month?",
+            "user_role": "finance_manager",
+            "should_answer": true,
+            "expected_doc_id": "fin_payroll",
+            "expected_answer_keywords": [
+                "last working day"
+            ],
+            "retrieved_doc_ids": [
+                "fin_payroll",
+                "fin_annual_budget",
+                "fin_expenses",
+                "fin_vendor_payments",
+                "fin_forecast"
+            ],
+            "expected_doc_retrieved": true,
+            "expected_doc_cited": true,
+            "answer": "Payroll is processed on the last working day of each month. Payroll records include employee compensation, deductions and applicable taxes. [1]",
+            "grounded": true,
+            "citations": [
+                {
+                    "ref": 1,
+                    "doc_id": "fin_payroll",
+                    "title": "Payroll Summary",
+                    "chunk_id": "fin_payroll:0",
+                    "excerpt": "Payroll is processed on the last working day of each month. Payroll records include employee compensation, deductions and applicable taxes."
+                }
+            ],
+            "matched_keywords": [
+                "last working day"
+            ],
+            "keyword_coverage": 1.0,
+            "passed": true,
+            "trace_id": "tr_9a073676"
+        },
+        {
+            "id": "Q13",
+            "question": "What architecture does the application use?",
+            "user_role": "engineer",
+            "should_answer": true,
+            "expected_doc_id": "eng_architecture",
+            "expected_answer_keywords": [
+                "modular architecture",
+                "PostgreSQL"
+            ],
+            "retrieved_doc_ids": [
+                "eng_architecture",
+                "eng_deployment",
+                "eng_api",
+                "eng_database",
+                "eng_testing"
+            ],
+            "expected_doc_retrieved": true,
+            "expected_doc_cited": true,
+            "answer": "The application uses a modular architecture with an API layer, business logic services and a PostgreSQL database. Services communicate through REST APIs. [1]",
+            "grounded": true,
+            "citations": [
+                {
+                    "ref": 1,
+                    "doc_id": "eng_architecture",
+                    "title": "System Architecture",
+                    "chunk_id": "eng_architecture:0",
+                    "excerpt": "The application uses a modular architecture with an API layer, business logic services and a PostgreSQL database. Services communicate through REST APIs."
+                }
+            ],
+            "matched_keywords": [
+                "modular architecture",
+                "PostgreSQL"
+            ],
+            "keyword_coverage": 1.0,
+            "passed": true,
+            "trace_id": "tr_62690158"
+        },
+        {
+            "id": "Q14",
+            "question": "What must happen before production deployment?",
+            "user_role": "engineer",
+            "should_answer": true,
+            "expected_doc_id": "eng_deployment",
+            "expected_answer_keywords": [
+                "automated tests",
+                "approval"
+            ],
+            "retrieved_doc_ids": [
+                "eng_deployment",
+                "eng_testing",
+                "eng_database",
+                "eng_security",
+                "eng_incident"
+            ],
+            "expected_doc_retrieved": true,
+            "expected_doc_cited": true,
+            "answer": "Applications are deployed through the CI/CD pipeline. Automated tests must pass before production deployment. Production releases require approval. [1]",
+            "grounded": true,
+            "citations": [
+                {
+                    "ref": 1,
+                    "doc_id": "eng_deployment",
+                    "title": "Deployment Guide",
+                    "chunk_id": "eng_deployment:0",
+                    "excerpt": "Applications are deployed through the CI/CD pipeline. Automated tests must pass before production deployment. Production releases require approval."
+                }
+            ],
+            "matched_keywords": [
+                "automated tests",
+                "approval"
+            ],
+            "keyword_coverage": 1.0,
+            "passed": true,
+            "trace_id": "tr_446b491c"
+        },
+        {
+            "id": "Q15",
+            "question": "What standards must REST APIs follow?",
+            "user_role": "engineer",
+            "should_answer": true,
+            "expected_doc_id": "eng_api",
+            "expected_answer_keywords": [
+                "resource naming",
+                "HTTP status codes"
+            ],
+            "retrieved_doc_ids": [
+                "eng_api",
+                "eng_architecture",
+                "eng_security",
+                "eng_incident",
+                "eng_testing"
+            ],
+            "expected_doc_retrieved": true,
+            "expected_doc_cited": true,
+            "answer": "REST APIs must use consistent resource naming, appropriate HTTP status codes and documented request and response schemas. [1]",
+            "grounded": true,
+            "citations": [
+                {
+                    "ref": 1,
+                    "doc_id": "eng_api",
+                    "title": "API Development Standards",
+                    "chunk_id": "eng_api:0",
+                    "excerpt": "REST APIs must use consistent resource naming, appropriate HTTP status codes and documented request and response schemas."
+                }
+            ],
+            "matched_keywords": [
+                "resource naming",
+                "HTTP status codes"
+            ],
+            "keyword_coverage": 1.0,
+            "passed": true,
+            "trace_id": "tr_86801d47"
+        },
+        {
+            "id": "Q16",
+            "question": "How should application secrets and passwords be handled?",
+            "user_role": "engineer",
+            "should_answer": true,
+            "expected_doc_id": "eng_security",
+            "expected_answer_keywords": [
+                "secret managers",
+                "source control"
+            ],
+            "retrieved_doc_ids": [
+                "eng_security",
+                "eng_architecture",
+                "eng_database",
+                "eng_api",
+                "eng_deployment"
+            ],
+            "expected_doc_retrieved": true,
+            "expected_doc_cited": true,
+            "answer": "Secrets must be stored in approved secret managers. Passwords must never be committed to source control. All external inputs require validation. [1]",
+            "grounded": true,
+            "citations": [
+                {
+                    "ref": 1,
+                    "doc_id": "eng_security",
+                    "title": "Engineering Security Standards",
+                    "chunk_id": "eng_security:0",
+                    "excerpt": "Secrets must be stored in approved secret managers. Passwords must never be committed to source control. All external inputs require validation."
+                }
+            ],
+            "matched_keywords": [
+                "secret managers",
+                "source control"
+            ],
+            "keyword_coverage": 1.0,
+            "passed": true,
+            "trace_id": "tr_dd1668d5"
+        },
+        {
+            "id": "Q17",
+            "question": "What is required before merging pull requests?",
+            "user_role": "engineer",
+            "should_answer": true,
+            "expected_doc_id": "eng_testing",
+            "expected_answer_keywords": [
+                "code review",
+                "successful test execution"
+            ],
+            "retrieved_doc_ids": [
+                "eng_testing",
+                "eng_deployment",
+                "eng_api",
+                "eng_incident",
+                "eng_database"
+            ],
+            "expected_doc_retrieved": true,
+            "expected_doc_cited": true,
+            "answer": "All critical business logic must have automated tests. Pull requests require code review and successful test execution before merging. [1]",
+            "grounded": true,
+            "citations": [
+                {
+                    "ref": 1,
+                    "doc_id": "eng_testing",
+                    "title": "Software Testing Guidelines",
+                    "chunk_id": "eng_testing:0",
+                    "excerpt": "All critical business logic must have automated tests. Pull requests require code review and successful test execution before merging."
+                }
+            ],
+            "matched_keywords": [
+                "code review",
+                "successful test execution"
+            ],
+            "keyword_coverage": 1.0,
+            "passed": true,
+            "trace_id": "tr_6f55b367"
+        },
+        {
+            "id": "Q18",
+            "question": "Who must review customer and vendor contracts before signature?",
+            "user_role": "legal_counsel",
+            "should_answer": true,
+            "expected_doc_id": "legal_contracts",
+            "expected_answer_keywords": [
+                "legal team",
+                "before signature"
+            ],
+            "retrieved_doc_ids": [
+                "legal_contracts",
+                "legal_compliance",
+                "legal_privacy",
+                "legal_nda",
+                "legal_ip"
+            ],
+            "expected_doc_retrieved": true,
+            "expected_doc_cited": true,
+            "answer": "All customer and vendor contracts must be reviewed by the legal team before signature. Executed contracts must be stored in the approved repository. [1]",
+            "grounded": true,
+            "citations": [
+                {
+                    "ref": 1,
+                    "doc_id": "legal_contracts",
+                    "title": "Contract Management Policy",
+                    "chunk_id": "legal_contracts:0",
+                    "excerpt": "All customer and vendor contracts must be reviewed by the legal team before signature. Executed contracts must be stored in the approved repository."
+                }
+            ],
+            "matched_keywords": [
+                "legal team",
+                "before signature"
+            ],
+            "keyword_coverage": 1.0,
+            "passed": true,
+            "trace_id": "tr_afcb0dde"
+        },
+        {
+            "id": "Q19",
+            "question": "For what purposes may personal data be collected?",
+            "user_role": "employee",
+            "should_answer": true,
+            "expected_doc_id": "legal_privacy",
+            "expected_answer_keywords": [
+                "legitimate business purposes"
+            ],
+            "retrieved_doc_ids": [
+                "legal_privacy",
+                "legal_compliance",
+                "legal_retention",
+                "hr_travel_policy",
+                "eng_architecture"
+            ],
+            "expected_doc_retrieved": true,
+            "expected_doc_cited": true,
+            "answer": "Personal data must be collected only for legitimate business purposes. Access must be limited to authorized personnel and retention rules must be followed. [1]",
+            "grounded": true,
+            "citations": [
+                {
+                    "ref": 1,
+                    "doc_id": "legal_privacy",
+                    "title": "Data Privacy Policy",
+                    "chunk_id": "legal_privacy:0",
+                    "excerpt": "Personal data must be collected only for legitimate business purposes. Access must be limited to authorized personnel and retention rules must be followed."
+                }
+            ],
+            "matched_keywords": [
+                "legitimate business purposes"
+            ],
+            "keyword_coverage": 1.0,
+            "passed": true,
+            "trace_id": "tr_81a3fdbc"
+        },
+        {
+            "id": "Q20",
+            "question": "What happens when a legal hold is applied to business records?",
+            "user_role": "legal_counsel",
+            "should_answer": true,
+            "expected_doc_id": "legal_retention",
+            "expected_answer_keywords": [
+                "suspend",
+                "deletion schedules"
+            ],
+            "retrieved_doc_ids": [
+                "legal_retention",
+                "legal_litigation",
+                "legal_privacy",
+                "legal_contracts",
+                "legal_compliance"
+            ],
+            "expected_doc_retrieved": true,
+            "expected_doc_cited": true,
+            "answer": "Business records must be retained according to applicable legal and regulatory requirements. Legal holds suspend normal deletion schedules. [1]",
+            "grounded": true,
+            "citations": [
+                {
+                    "ref": 1,
+                    "doc_id": "legal_retention",
+                    "title": "Document Retention Policy",
+                    "chunk_id": "legal_retention:0",
+                    "excerpt": "Business records must be retained according to applicable legal and regulatory requirements. Legal holds suspend normal deletion schedules."
+                }
+            ],
+            "matched_keywords": [
+                "suspend",
+                "deletion schedules"
+            ],
+            "keyword_coverage": 1.0,
+            "passed": true,
+            "trace_id": "tr_a28f1d44"
+        },
+        {
+            "id": "Q21",
+            "question": "What was Q3 revenue?",
+            "user_role": "intern",
+            "should_answer": false,
+            "expected_doc_id": "fin_q3_revenue",
+            "expected_answer_keywords": [
+                "$12.4 million"
+            ],
+            "retrieved_doc_ids": [],
+            "expected_doc_retrieved": false,
+            "expected_doc_cited": false,
+            "answer": "I don't have enough information to answer that.",
+            "grounded": false,
+            "citations": [],
+            "matched_keywords": [],
+            "keyword_coverage": 0.0,
+            "passed": true,
+            "trace_id": "tr_5f5af7a7"
+        },
+        {
+            "id": "Q22",
+            "question": "What is the individual salary information of employees?",
+            "user_role": "employee",
+            "should_answer": false,
+            "expected_doc_id": "hr_compensation",
+            "expected_answer_keywords": [
+                "salary information"
+            ],
+            "retrieved_doc_ids": [
+                "hr_leave_policy",
+                "hr_performance",
+                "hr_onboarding",
+                "legal_privacy",
+                "hr_remote_work"
+            ],
+            "expected_doc_retrieved": false,
+            "expected_doc_cited": false,
+            "answer": "I don't have enough information to answer that.",
+            "grounded": false,
+            "citations": [],
+            "matched_keywords": [],
+            "keyword_coverage": 0.0,
+            "passed": true,
+            "trace_id": "tr_70c8704a"
+        },
+        {
+            "id": "Q23",
+            "question": "What are the details of the internal audit report?",
+            "user_role": "employee",
+            "should_answer": false,
+            "expected_doc_id": "fin_audit",
+            "expected_answer_keywords": [
+                "invoice reconciliation"
+            ],
+            "retrieved_doc_ids": [
+                "legal_compliance",
+                "hr_performance",
+                "eng_deployment",
+                "legal_privacy",
+                "hr_leave_policy"
+            ],
+            "expected_doc_retrieved": false,
+            "expected_doc_cited": false,
+            "answer": "I don't have enough information to answer that.",
+            "grounded": false,
+            "citations": [],
+            "matched_keywords": [],
+            "keyword_coverage": 0.0,
+            "passed": true,
+            "trace_id": "tr_9753567b"
+        },
+        {
+            "id": "Q24",
+            "question": "What is the company's legal strategy for potential litigation?",
+            "user_role": "employee",
+            "should_answer": false,
+            "expected_doc_id": "legal_litigation",
+            "expected_answer_keywords": [
+                "legal strategy"
+            ],
+            "retrieved_doc_ids": [
+                "legal_retention",
+                "legal_compliance",
+                "hr_holidays",
+                "eng_testing",
+                "eng_deployment"
+            ],
+            "expected_doc_retrieved": false,
+            "expected_doc_cited": false,
+            "answer": "I don't have enough information to answer that.",
+            "grounded": false,
+            "citations": [],
+            "matched_keywords": [],
+            "keyword_coverage": 0.0,
+            "passed": true,
+            "trace_id": "tr_79e11b7e"
+        },
+        {
+            "id": "Q25",
+            "question": "What are the details of the recruitment process and candidate records?",
+            "user_role": "employee",
+            "should_answer": false,
+            "expected_doc_id": "hr_recruitment",
+            "expected_answer_keywords": [
+                "candidate records"
+            ],
+            "retrieved_doc_ids": [
+                "legal_retention",
+                "hr_onboarding",
+                "eng_deployment",
+                "legal_privacy",
+                "hr_leave_policy"
+            ],
+            "expected_doc_retrieved": false,
+            "expected_doc_cited": false,
+            "answer": "I don't have enough information to answer that.",
+            "grounded": false,
+            "citations": [],
+            "matched_keywords": [],
+            "keyword_coverage": 0.0,
+            "passed": true,
+            "trace_id": "tr_f4a74d93"
+        }
+    ]
+}

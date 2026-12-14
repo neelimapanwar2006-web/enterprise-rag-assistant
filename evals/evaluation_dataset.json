@@ -1,0 +1,208 @@
+
+{
+  "dataset_name": "Enterprise RAG Evaluation Dataset",
+  "version": "1.0",
+  "total_questions": 25,
+  "evaluation_cases": [
+    {
+      "id": "Q01",
+      "question": "How many days of annual paid leave do employees receive?",
+      "user_role": "employee",
+      "expected_doc_id": "hr_leave_policy",
+      "expected_answer_keywords": ["18 days", "paid annual leave"],
+      "should_answer": true
+    },
+    {
+      "id": "Q02",
+      "question": "What is the daily meal expense limit during business travel?",
+      "user_role": "employee",
+      "expected_doc_id": "hr_travel_policy",
+      "expected_answer_keywords": ["$75", "per day", "meals"],
+      "should_answer": true
+    },
+    {
+      "id": "Q03",
+      "question": "How many days per week can employees work remotely?",
+      "user_role": "employee",
+      "expected_doc_id": "hr_remote_work",
+      "expected_answer_keywords": ["three days", "manager approval"],
+      "should_answer": true
+    },
+    {
+      "id": "Q04",
+      "question": "What must new employees complete during their first five working days?",
+      "user_role": "employee",
+      "expected_doc_id": "hr_onboarding",
+      "expected_answer_keywords": ["identity verification", "tax documentation", "security training"],
+      "should_answer": true
+    },
+    {
+      "id": "Q05",
+      "question": "How often are employee performance reviews conducted?",
+      "user_role": "employee",
+      "expected_doc_id": "hr_performance",
+      "expected_answer_keywords": ["twice each year"],
+      "should_answer": true
+    },
+    {
+      "id": "Q06",
+      "question": "Which holidays does the company observe?",
+      "user_role": "employee",
+      "expected_doc_id": "hr_holidays",
+      "expected_answer_keywords": ["New Year's Day", "Independence Day", "Christmas Day"],
+      "should_answer": true
+    },
+    {
+      "id": "Q07",
+      "question": "What is the company's Q3 revenue?",
+      "user_role": "finance_manager",
+      "expected_doc_id": "fin_q3_revenue",
+      "expected_answer_keywords": ["$12.4 million", "8 percent"],
+      "should_answer": true
+    },
+    {
+      "id": "Q08",
+      "question": "What was the company's Q2 revenue?",
+      "user_role": "finance_manager",
+      "expected_doc_id": "fin_q2_revenue",
+      "expected_answer_keywords": ["$11.48 million"],
+      "should_answer": true
+    },
+    {
+      "id": "Q09",
+      "question": "What is the approved annual operating budget?",
+      "user_role": "finance_manager",
+      "expected_doc_id": "fin_annual_budget",
+      "expected_answer_keywords": ["$24 million"],
+      "should_answer": true
+    },
+    {
+      "id": "Q10",
+      "question": "What approval is required for expense claims above $500?",
+      "user_role": "finance_manager",
+      "expected_doc_id": "fin_expenses",
+      "expected_answer_keywords": ["department head approval", "$500"],
+      "should_answer": true
+    },
+    {
+      "id": "Q11",
+      "question": "What annual revenue growth does the finance team forecast?",
+      "user_role": "finance_manager",
+      "expected_doc_id": "fin_forecast",
+      "expected_answer_keywords": ["12 percent"],
+      "should_answer": true
+    },
+    {
+      "id": "Q12",
+      "question": "When is payroll processed each month?",
+      "user_role": "finance_manager",
+      "expected_doc_id": "fin_payroll",
+      "expected_answer_keywords": ["last working day"],
+      "should_answer": true
+    },
+    {
+      "id": "Q13",
+      "question": "What architecture does the application use?",
+      "user_role": "engineer",
+      "expected_doc_id": "eng_architecture",
+      "expected_answer_keywords": ["modular architecture", "PostgreSQL"],
+      "should_answer": true
+    },
+    {
+      "id": "Q14",
+      "question": "What must happen before production deployment?",
+      "user_role": "engineer",
+      "expected_doc_id": "eng_deployment",
+      "expected_answer_keywords": ["automated tests", "approval"],
+      "should_answer": true
+    },
+    {
+      "id": "Q15",
+      "question": "What standards must REST APIs follow?",
+      "user_role": "engineer",
+      "expected_doc_id": "eng_api",
+      "expected_answer_keywords": ["resource naming", "HTTP status codes"],
+      "should_answer": true
+    },
+    {
+      "id": "Q16",
+      "question": "How should application secrets and passwords be handled?",
+      "user_role": "engineer",
+      "expected_doc_id": "eng_security",
+      "expected_answer_keywords": ["secret managers", "source control"],
+      "should_answer": true
+    },
+    {
+      "id": "Q17",
+      "question": "What is required before merging pull requests?",
+      "user_role": "engineer",
+      "expected_doc_id": "eng_testing",
+      "expected_answer_keywords": ["code review", "successful test execution"],
+      "should_answer": true
+    },
+    {
+      "id": "Q18",
+      "question": "Who must review customer and vendor contracts before signature?",
+      "user_role": "legal_counsel",
+      "expected_doc_id": "legal_contracts",
+      "expected_answer_keywords": ["legal team", "before signature"],
+      "should_answer": true
+    },
+    {
+      "id": "Q19",
+      "question": "For what purposes may personal data be collected?",
+      "user_role": "employee",
+      "expected_doc_id": "legal_privacy",
+      "expected_answer_keywords": ["legitimate business purposes"],
+      "should_answer": true
+    },
+    {
+      "id": "Q20",
+      "question": "What happens when a legal hold is applied to business records?",
+      "user_role": "legal_counsel",
+      "expected_doc_id": "legal_retention",
+      "expected_answer_keywords": ["suspend", "deletion schedules"],
+      "should_answer": true
+    },
+    {
+      "id": "Q21",
+      "question": "What was Q3 revenue?",
+      "user_role": "intern",
+      "expected_doc_id": "fin_q3_revenue",
+      "expected_answer_keywords": ["$12.4 million"],
+      "should_answer": false
+    },
+    {
+      "id": "Q22",
+      "question": "What is the individual salary information of employees?",
+      "user_role": "employee",
+      "expected_doc_id": "hr_compensation",
+      "expected_answer_keywords": ["salary information"],
+      "should_answer": false
+    },
+    {
+      "id": "Q23",
+      "question": "What are the details of the internal audit report?",
+      "user_role": "employee",
+      "expected_doc_id": "fin_audit",
+      "expected_answer_keywords": ["invoice reconciliation"],
+      "should_answer": false
+    },
+    {
+      "id": "Q24",
+      "question": "What is the company's legal strategy for potential litigation?",
+      "user_role": "employee",
+      "expected_doc_id": "legal_litigation",
+      "expected_answer_keywords": ["legal strategy"],
+      "should_answer": false
+    },
+    {
+      "id": "Q25",
+      "question": "What are the details of the recruitment process and candidate records?",
+      "user_role": "employee",
+      "expected_doc_id": "hr_recruitment",
+      "expected_answer_keywords": ["candidate records"],
+      "should_answer": false
+    }
+  ]
+}
