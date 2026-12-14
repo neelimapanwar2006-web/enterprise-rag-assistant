@@ -1,0 +1,17 @@
+openai
+python-dotenv
+chromadb
+sentence-transformers
+rank-bm25
+pymupdf
+python-docx
+markdown
+beautifulsoup4
+numpy
+pandas
+scikit-learn
+jupyter
+ipykernel
+pytest
+pytest-cov
+tiktoken
